@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://c01ob3cjfbyrd"]
+
+[ext_resource type="FontFile" uid="uid://b5lp2owoi6k7n" path="res://fonts/boldpixels.ttf" id="1_q43l0"]
+
+[resource]
+default_font = ExtResource("1_q43l0")

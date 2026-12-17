@@ -1,30 +1,71 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bpyv80cqmvb7x"]
 
-[ext_resource type="Script" path="res://scripts/minijeux/minijeu_esquive/objet.gd" id="1_7ukg5"]
+[ext_resource type="Script" uid="uid://cecgmuno6y87k" path="res://scripts/minijeux/minijeu_esquive/objet.gd" id="1_7ukg5"]
+[ext_resource type="Texture2D" uid="uid://bor50aas44qwx" path="res://images/fireball.png" id="2_uvb4w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2onf"]
+atlas = ExtResource("2_uvb4w")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xo6t"]
+atlas = ExtResource("2_uvb4w")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_td51a"]
+atlas = ExtResource("2_uvb4w")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwjjp"]
+atlas = ExtResource("2_uvb4w")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yuf51"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2onf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5xo6t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_td51a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uwjjp")
+}],
+"loop": 1,
+"name": &"fireball",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drdry"]
-size = Vector2(56, 56)
+size = Vector2(70, 70)
 
 [node name="Obstacle" type="Area2D" unique_id=1214312876]
 script = ExtResource("1_7ukg5")
 
 [node name="Visuel" type="ColorRect" parent="." unique_id=51185033]
-offset_left = -28.0
-offset_top = -28.0
+offset_left = -41.0
+offset_top = -41.0
 offset_right = 28.0
 offset_bottom = 28.0
 mouse_filter = 2
-color = Color(0.43137255, 0.43137255, 0.43137255, 1)
+color = Color(0.43137255, 0.43137255, 0.43137255, 0)
 
-[node name="Lettre" type="Label" parent="Visuel" unique_id=930296380]
-layout_mode = 0
-offset_right = 56.0
-offset_bottom = 56.0
-theme_override_font_sizes/font_size = 28
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "X"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="CharacterBody2D" type="CharacterBody2D" parent="Visuel" unique_id=626867913]
+position = Vector2(13, 13)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visuel/CharacterBody2D" unique_id=8718790]
+texture_repeat = 2
+position = Vector2(28.000002, 28.000002)
+scale = Vector2(4.3125, 4.3125)
+sprite_frames = SubResource("SpriteFrames_yuf51")
+animation = &"fireball"
+autoplay = "fireball"
+frame = 3
+frame_progress = 0.62845373
+speed_scale = 1.5
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=204834799]
 shape = SubResource("RectangleShape2D_drdry")
