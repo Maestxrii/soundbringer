@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/minijeux/minijeu_runner/minijeu_runner_objet.gd" id="1_7ukg5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drdry"]
+size = Vector2(40, 50)
+
+[node name="Obstacle" type="Area2D" unique_id=377499961]
+script = ExtResource("1_7ukg5")
+
+[node name="Visuel" type="ColorRect" parent="." unique_id=213133188]
+offset_left = -20.0
+offset_top = -25.0
+offset_right = 20.0
+offset_bottom = 25.0
+mouse_filter = 2
+color = Color(0.43137255, 0.43137255, 0.43137255, 1)
+
+[node name="Lettre" type="Label" parent="Visuel" unique_id=1597974411]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=2052939248]
+shape = SubResource("RectangleShape2D_drdry")

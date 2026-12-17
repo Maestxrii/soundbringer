@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://bixrl7kx1lfcx"]
+
+[ext_resource type="Script" uid="uid://7lkxsav5flx6" path="res://scripts/minijeux/minijeu_runner/minijeu_runner.gd" id="1_tefeu"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2_o6xl0"]
+[ext_resource type="Script" uid="uid://c15sx4xvmsp7b" path="res://scripts/minijeux/minijeu_runner/minijeu_runner_joueur.gd" id="3_tipki"]
+[ext_resource type="Script" uid="uid://470x8l8t7o4l" path="res://scripts/minijeux/minijeu_runner/minijeu_runner_regles.gd" id="4_85g3d"]
+[ext_resource type="PackedScene" path="res://scenes/minijeux/minijeu_runner_obstacle.tscn" id="5_choun"]
+[ext_resource type="PackedScene" path="res://scenes/minijeux/minijeu_runner_bonus.tscn" id="6_ya4ey"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eb6dy"]
+size = Vector2(1280, 80)
+
+[node name="MinijeuRunner" type="Node2D" unique_id=1525677052]
+script = ExtResource("1_tefeu")
+nom_minijeu = "runner"
+
+[node name="Fond" type="ColorRect" parent="." unique_id=1115701951]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.8392157, 0.8392157, 0.8392157, 1)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=97777061]
+position = Vector2(640, 360)
+
+[node name="Sol" type="StaticBody2D" parent="." unique_id=1917205745]
+position = Vector2(640, 680)
+
+[node name="Visuel" type="ColorRect" parent="Sol" unique_id=1262794580]
+offset_left = -640.0
+offset_top = -40.0
+offset_right = 640.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.6039216, 0.6039216, 0.6039216, 1)
+
+[node name="Collision" type="CollisionShape2D" parent="Sol" unique_id=1746719935]
+shape = SubResource("RectangleShape2D_eb6dy")
+
+[node name="Joueur" parent="." unique_id=561929752 groups=["joueur"] instance=ExtResource("2_o6xl0")]
+process_mode = 1
+position = Vector2(200, 610)
+script = ExtResource("3_tipki")
+force_saut = 620.0
+gravite = 1600.0
+
+[node name="Elements" type="Node2D" parent="." unique_id=1737749128]
+process_mode = 1
+
+[node name="Regles" type="Node" parent="." unique_id=265865905]
+process_mode = 1
+script = ExtResource("4_85g3d")
+obstacle = ExtResource("5_choun")
+bonus = ExtResource("6_ya4ey")
+
+[node name="Apparition" type="Timer" parent="Regles" unique_id=154532612]
+
+[node name="Chrono" type="Timer" parent="." unique_id=977748837]
+process_mode = 1
+one_shot = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=966303283]
+
+[node name="Score" type="Label" parent="HUD" unique_id=1522194893]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 324.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.13333334, 0.18039216, 0.4627451, 1)
+theme_override_font_sizes/font_size = 32
+text = "Score : 0"
+
+[node name="Vies" type="Label" parent="HUD" unique_id=705111991]
+offset_left = 330.0
+offset_top = 16.0
+offset_right = 630.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.13333334, 0.18039216, 0.4627451, 1)
+theme_override_font_sizes/font_size = 32
+text = "Vies : 3"
+horizontal_alignment = 1
+
+[node name="Temps" type="Label" parent="HUD" unique_id=134779171]
+offset_left = 1120.0
+offset_top = 16.0
+offset_right = 1256.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.13333334, 0.18039216, 0.4627451, 1)
+theme_override_font_sizes/font_size = 32
+text = "60"
+horizontal_alignment = 2
+
+[node name="Fin" type="Label" parent="HUD" unique_id=763386751]
+visible = false
+offset_right = 1280.0
+offset_bottom = 720.0
+theme_override_colors/font_color = Color(0.13333334, 0.18039216, 0.4627451, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 52
+text = "Partie terminée"
+horizontal_alignment = 1
+vertical_alignment = 1

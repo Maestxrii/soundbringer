@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://1iauu6k7nmb"]
+
+[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3"]
+
+[node name="Carte" type="Node2D" unique_id=2074456966]
+script = ExtResource("1")
+nom_lieu = "map"
+titre = "Map"
+couleur_fond = Color(0.953, 0.937, 0.902, 1)
+dialogue_arrivee = "carte_intro"
+
+[node name="Depart" type="Marker2D" parent="." unique_id=1091817613]
+position = Vector2(640, 600)
+
+[node name="DepuisMarche" type="Marker2D" parent="." unique_id=1910621849]
+position = Vector2(260, 400)
+
+[node name="DepuisRiviere" type="Marker2D" parent="." unique_id=1829028189]
+position = Vector2(640, 400)
+
+[node name="DepuisColline" type="Marker2D" parent="." unique_id=706956734]
+position = Vector2(1020, 400)
+
+[node name="SortieMarche" parent="." unique_id=532256110 instance=ExtResource("3")]
+position = Vector2(260, 230)
+destination = "res://scenes/lieu_1_marche.tscn"
+libelle = "Voice Fountain"
+message_bloque = "Le marché t'attend."
+taille = Vector2(220, 150)
+
+[node name="SortieRiviere" parent="." unique_id=1961653309 instance=ExtResource("3")]
+position = Vector2(640, 230)
+destination = "res://scenes/lieu_2_riviere.tscn"
+libelle = "Echoing Lake"
+drapeau_requis = "minijeu_tri_marche_reussi"
+message_bloque = "Il faut d'abord aider Rado au marché."
+taille = Vector2(220, 150)
+
+[node name="SortieColline" parent="." unique_id=849701021 instance=ExtResource("3")]
+position = Vector2(1020, 230)
+destination = "res://scenes/lieu_3_colline.tscn"
+libelle = "\"Vallée du Silence\""
+drapeau_requis = "minijeu_tri_riviere_reussi"
+message_bloque = "Il faut d'abord aider Soa à la rivière."
+taille = Vector2(220, 150)
+
+[node name="Joueur" parent="." unique_id=2054858274 instance=ExtResource("2")]
+position = Vector2(640, 600)

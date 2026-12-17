@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dhb500e2xmsvl"]
+
+[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+
+[node name="LieuColline" type="Node2D" unique_id=592514652]
+script = ExtResource("1")
+nom_lieu = "valley"
+titre = "\"Vallée du Silence\""
+couleur_fond = Color(0.882, 0.922, 0.796, 1)
+dialogue_arrivee = "colline_arrivee"
+minijeu_scene = "res://scenes/minijeux/minijeu_esquive/minijeu_esquive.tscn"
+minijeu_nom = "runner_colline"
+
+[node name="Depart" type="Marker2D" parent="." unique_id=1907606850]
+position = Vector2(640, 540)
+
+[node name="Retour" parent="." unique_id=1303180449 instance=ExtResource("4")]
+position = Vector2(640, 664)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisColline"
+libelle = "Back to the map"
+taille = Vector2(260, 90)
+
+[node name="PnjTojo" parent="." unique_id=1747570116 instance=ExtResource("3")]
+position = Vector2(380, 300)
+nom_affiche = "Mute Wizard"
+dialogue_id = "colline_tojo"
+dialogue_apres = "colline_tojo_apres"
+drapeau_apres = "minijeu_runner_colline_reussi"
+couleur = Color(0.478, 0.306, 0.671, 1)
+
+[node name="Borne" parent="." unique_id=1966678009 instance=ExtResource("5")]
+position = Vector2(920, 300)
+libelle = "Défi"
+
+[node name="Joueur" parent="." unique_id=1074746144 instance=ExtResource("2")]
+position = Vector2(640, 540)

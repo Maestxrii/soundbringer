@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://ctjjyr3tu0ptj"]
+
+[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+
+[node name="LieuMarche" type="Node2D" unique_id=114615423]
+script = ExtResource("1")
+nom_lieu = "fountain"
+titre = "Voice Fountain"
+couleur_fond = Color(0.961, 0.902, 0.784, 1)
+dialogue_arrivee = "marche_arrivee"
+minijeu_scene = "uid://bixrl7kx1lfcx"
+minijeu_nom = "minijeu_esquive"
+
+[node name="Depart" type="Marker2D" parent="." unique_id=1612362941]
+position = Vector2(640, 540)
+
+[node name="Retour" parent="." unique_id=479323126 instance=ExtResource("4")]
+position = Vector2(640, 664)
+destination = "uid://1iauu6k7nmb"
+point_arrivee = "DepuisMarche"
+libelle = "Retour à la carte"
+taille = Vector2(260, 90)
+
+[node name="PnjRado" parent="." unique_id=1638114551 instance=ExtResource("3")]
+position = Vector2(380, 300)
+nom_affiche = "Shush"
+dialogue_id = "marche_rado"
+dialogue_apres = "marche_rado_apres"
+drapeau_apres = "minijeu_minijeu_esquive_reussi"
+couleur = Color(0.894, 0.341, 0.18, 1)
+
+[node name="Borne" parent="." unique_id=516642372 instance=ExtResource("5")]
+position = Vector2(920, 300)
+libelle = "Défi"
+
+[node name="Joueur" parent="." unique_id=1822477928 instance=ExtResource("2")]
+position = Vector2(640, 540)

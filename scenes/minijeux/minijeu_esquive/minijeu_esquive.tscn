@@ -1,0 +1,68 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/minijeux/minijeu_esquive/minijeu_esquive.gd" id="main_script"]
+[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="player_scene"]
+[ext_resource type="Script" path="res://scripts/minijeux/minijeu_esquive/joueur_esquive.gd" id="player_script"]
+[ext_resource type="Script" path="res://scripts/minijeux/minijeu_esquive/regles.gd" id="rules_script"]
+[ext_resource type="PackedScene" path="res://scenes/minijeux/minijeu_esquive/obstacle.tscn" id="obstacle_scene"]
+[ext_resource type="PackedScene" path="res://scenes/minijeux/minijeu_esquive/bonus.tscn" id="bonus_scene"]
+
+[node name="MinijeuEsquive" type="Node2D"]
+script = ExtResource("main_script")
+nom_minijeu = "minijeu_esquive"
+
+[node name="Fond" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.8392157, 0.8392157, 0.8392157, 1)
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="Joueur" parent="." instance=ExtResource("player_scene")]
+position = Vector2(160, 400)
+script = ExtResource("player_script")
+
+[node name="Elements" type="Node2D" parent="."]
+
+[node name="Regles" type="Node" parent="."]
+script = ExtResource("rules_script")
+obstacle = ExtResource("obstacle_scene")
+bonus = ExtResource("bonus_scene")
+
+[node name="Apparition" type="Timer" parent="Regles"]
+
+[node name="Chrono" type="Timer" parent="."]
+one_shot = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Score" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 324.0
+offset_bottom = 66.0
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.13333334, 0.18039216, 0.4627451, 1)
+text = "Score : 0"
+
+[node name="Vies" type="Label" parent="HUD"]
+offset_left = 360.0
+offset_top = 16.0
+offset_right = 660.0
+offset_bottom = 66.0
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.13333334, 0.18039216, 0.4627451, 1)
+text = "Vies : 3"
+horizontal_alignment = 1
+
+[node name="Temps" type="Label" parent="HUD"]
+offset_left = 1030.0
+offset_top = 16.0
+offset_right = 1256.0
+offset_bottom = 66.0
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.13333334, 0.18039216, 0.4627451, 1)
+text = "60"
+horizontal_alignment = 2
