@@ -1,58 +1,106 @@
 {
   "carte_intro": {
-    "nom": "Narrateur",
     "lignes": [
-      "Bienvenue ! Trois lieux t'attendent : le marché, la rivière et la colline.",
-      "Déplace-toi avec les flèches ou ZQSD. Appuie sur E pour parler ou agir.",
-      "Commence par le marché."
+      {"nom": "Narrator", "texte": "....."},
+      {"nom": "Narrator", "texte": ".....!"},
+      {"nom": "Narrator", "texte": "!!"},
+      {"nom": "Narrator", "texte": "....!! #...! ...!"},
+      {"nom": "Hero", "texte": "What was that?"},
+      {"nom": "Hero", "texte": "I swear I have heard something."}
+    ]
+  },
+  "entree_lieu_verrouille": {
+    "lignes": [
+      {"nom": "Hero", "texte": "I feel like I need to go to Voice Fontaine."}
     ]
   },
   "marche_arrivee": {
-    "nom": "Narrateur",
+    "nom": "Narrator",
     "lignes": [
       "Le marché est en pleine effervescence.",
       "Rado semble avoir besoin d'aide pour trier sa marchandise."
     ]
   },
   "marche_rado": {
-    "nom": "Rado",
     "lignes": [
-      "Bonjour ! Mes paniers sont tous mélangés.",
-      "Va voir la borne « Défi » : trie les fruits mûrs à gauche, les abîmés à droite."
+      {"nom": "Shush, Shhhbire 1", "texte": "?"},
+      {"nom": "Shush, Shhhbire 1", "texte": "Who goes there? Another hero who thinks he can challenge the Mute Wizard authority?"},
+      {"nom": "Hero", "texte": "Who?"},
+      {"nom": "Hero", "texte": "I am still figuring out what to call little moi~."},
+      {"nom": "Hero", "texte": "Don't you find it is so hard to come up with a name for things?"},
+      {"nom": "Hero", "texte": "Where do you even begin?"},
+      {"nom": "Shush, Shhhbire 1", "texte": "Shush you noisy peasant. You sound like you know the taste of crayons."},
+      {"nom": "Hero", "texte": "Nonsense."},
+      {"nom": "Hero", "texte": "Only a fool would eat anything other than the blue one."},
+      {"nom": "Shush, Shhhbire 1", "texte": "..."},
+      {"nom": "Shush, Shhhbire 1", "texte": "Whoever you are, give up all hope. You'll never restore the world's sound."},
+      {"nom": "Shush, Shhhbire 1", "texte": "Not as long as the artifact is kept far away from any mortal reach, at the end of that obvious minigame you need to complete."},
+      {"nom": "Shush, Shhhbire 1", "texte": "The Mute Wizard's reign will be everlasting."}
     ]
   },
   "marche_rado_apres": {
-    "nom": "Rado",
     "lignes": [
-      "Merci, tu as sauvé le monde du chaos absolu !",
-      "Prends cette clé de bois. Elle ouvrira le chemin de la rivière."
+      {"nom": "Shush, Shhhbire 1", "texte": "How's this possible?"},
+      {"nom": "Shush, Shhhbire 1", "texte": "So you really are the chosen one, huh?"},
+      {"nom": "Hero", "texte": "Yeah, I know I am pretty tough."},
+      {"nom": "Shush, Shhhbire 1", "texte": "..."},
+      {"nom": "Shush, Shhhbire 1", "texte": "Get out of my sight."}
     ],
-    "donne_objet": "Clé de bois"
+    "donne_objet": "Voice.mp3",
+    "pose_drapeau": "artifact_voice_collected"
+  },
+  "lobby_apres_lieu_1": {
+    "lignes": [
+      {"nom": "Narrator", "texte": "AAAH Finally!"},
+      {"nom": "Narrator", "texte": "Do you have any idea how hard it is to do my job without my voice?"},
+      {"nom": "Narrator", "texte": "But because you collected the first artifact, Voice.mp3, everyone is now able to talk again."},
+      {"nom": "Narrator", "texte": "You'll need to collect the remaining two in order to restore the world's sounds."},
+      {"nom": "Hero", "texte": "Sounds... good. Okay, I'm in."},
+      {"nom": "Narrator", "texte": "Okay, lame joke. By the way, what's your name?"},
+      {"nom": "Hero", "texte": "Echo-bearer."},
+      {"nom": "Hero", "texte": "Pretty cool, huh? I just made it up on the spot."},
+      {"nom": "Narrator", "texte": "It was as good as your joke. I'm not calling you that."},
+      {"nom": "Hero", "texte": "I liked you better when you didn't have a voice."},
+      {"nom": "Narrator", "texte": "..."},
+      {"nom": "Narrator", "texte": "Shut up and move on to the next zone."}
+    ]
   },
   "riviere_arrivee": {
-    "nom": "Narrateur",
+    "nom": "Narrator",
     "lignes": [
       "L'eau coule doucement. Soa pêche sur la berge."
     ]
   },
   "riviere_soa": {
-    "nom": "Soa",
     "lignes": [
-      "Les poissons ne mordent plus. Peux-tu m'aider à trier mes prises ?"
+      {"nom": "Hush, Shhhibre 2", "texte": "Who dares interrupt my beauty sleep nap?"},
+      {"nom": "Hush, Shhhibre 2", "texte": "Don't tell my boss I sleep during work hours."},
+      {"nom": "Soundbringer", "texte": "Don't worry, thy secret is safe with me."}
     ]
   },
   "riviere_soa_apres": {
-    "nom": "Soa",
+    "nom": "Hush, Shhhibre 2",
     "lignes": [
       "Bravo ! Voici une plume de héron, un porte-bonheur.",
       "Tojo t'attend en haut de la colline."
     ],
-    "donne_objet": "Plume de héron"
+    "donne_objet": "BackgroundNoise.mp3"
+  },
+  "sentier_eclat_sonore": {
+    "nom": "Narrator",
+    "lignes": [
+      "Something SHINY shines (duh) in your hand.",
+      "You take it. You hear boss music further ahead"
+    ],
+    "donne_objet": "BackgroundMusic.mp3",
+    "pose_drapeau": "objet_eclat_sonore"
   },
   "colline_arrivee": {
-    "nom": "Narrateur",
     "lignes": [
-      "Le vent souffle fort au sommet. Tojo regarde l'horizon."
+      {"nom": "Narrator", "texte": "The wind picks up. You can finally meet the final boss up ahead."},
+      {"nom": "Narrator", "texte": "Defeat him and the world's sounds will finally be at peace"},
+      {"nom": "Soundbringer", "texte": "Ah finally, our battle will be legendary ! "},
+      {"nom": "Mute Wizard", "texte": "... (Oh no, he's dumb)"}
     ]
   },
   "colline_tojo": {

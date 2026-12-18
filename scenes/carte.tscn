@@ -10,6 +10,8 @@ nom_lieu = "map"
 titre = "Map"
 couleur_fond = Color(0.953, 0.937, 0.902, 1)
 dialogue_arrivee = "carte_intro"
+dialogue_arrivee_apres = "lobby_apres_lieu_1"
+drapeau_dialogue_arrivee_apres = "artifact_voice_collected"
 
 [node name="Depart" type="Marker2D" parent="." unique_id=1091817613]
 position = Vector2(640, 600)
@@ -27,23 +29,23 @@ position = Vector2(1020, 400)
 position = Vector2(260, 230)
 destination = "res://scenes/lieu_1_marche.tscn"
 libelle = "Voice Fountain"
-message_bloque = "Le marché t'attend."
+message_bloque = "You hear faint sounds from the fountain."
 taille = Vector2(220, 150)
 
 [node name="SortieRiviere" parent="." unique_id=1961653309 instance=ExtResource("3")]
 position = Vector2(640, 230)
 destination = "res://scenes/lieu_2_riviere.tscn"
 libelle = "Echoing Lake"
-drapeau_requis = "minijeu_tri_marche_reussi"
-message_bloque = "Il faut d'abord aider Rado au marché."
+drapeau_requis = "artifact_voice_collected"
+dialogue_bloque_id = "entree_lieu_verrouille"
 taille = Vector2(220, 150)
 
 [node name="SortieColline" parent="." unique_id=849701021 instance=ExtResource("3")]
 position = Vector2(1020, 230)
-destination = "res://scenes/lieu_3_colline.tscn"
+destination = "res://scenes/lieu_3_sentier.tscn"
 libelle = "\"Vallée du Silence\""
 drapeau_requis = "minijeu_tri_riviere_reussi"
-message_bloque = "Il faut d'abord aider Soa à la rivière."
+message_bloque = "Looks like there's an artifact by the lake."
 taille = Vector2(220, 150)
 
 [node name="Joueur" parent="." unique_id=2054858274 instance=ExtResource("2")]

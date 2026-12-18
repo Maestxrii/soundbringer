@@ -19,8 +19,11 @@ extends Node2D
 @export var titre := ""
 @export var couleur_fond := Color("F3EFE6")
 @export var dialogue_arrivee := ""
+@export var dialogue_arrivee_apres := ""
+@export var drapeau_dialogue_arrivee_apres := ""
 @export_file("*.tscn") var minijeu_scene := ""
 @export var minijeu_nom := ""
+@export var lancer_minijeu_arrivee := true
 @export var taille_ecran := Vector2(1280, 720)
 
 var _label_hud: Label
@@ -45,7 +48,19 @@ func _sequence_arrivee() -> void:
 	if dialogue_arrivee != "" and not GameState.a_drapeau("vu_" + nom_lieu):
 		GameState.poser_drapeau("vu_" + nom_lieu)
 		await Dialogue.jouer(dialogue_arrivee)
-	if minijeu_scene != "" and not GameState.minijeu_tente(minijeu_nom):
+	if (
+		dialogue_arrivee_apres != ""
+		and drapeau_dialogue_arrivee_apres != ""
+		and GameState.a_drapeau(drapeau_dialogue_arrivee_apres)
+		and not GameState.a_drapeau("vu_" + dialogue_arrivee_apres)
+	):
+		GameState.poser_drapeau("vu_" + dialogue_arrivee_apres)
+		await Dialogue.jouer(dialogue_arrivee_apres)
+	if (
+		lancer_minijeu_arrivee
+		and minijeu_scene != ""
+		and not GameState.minijeu_tente(minijeu_nom)
+	):
 		lancer_minijeu()
 
 

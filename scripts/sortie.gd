@@ -10,6 +10,7 @@ extends Area2D
 @export_file("*.tscn") var destination := ""
 @export var point_arrivee := "Depart"
 @export var libelle := "Sortie"
+@export var dialogue_bloque_id := ""
 @export var drapeau_requis := ""
 @export var message_bloque := "You can't leave from here yet."
 @export var taille := Vector2(160, 160)
@@ -28,7 +29,10 @@ func _on_body_entered(corps: Node2D) -> void:
 	if not corps.is_in_group("joueur"):
 		return
 	if drapeau_requis != "" and not GameState.a_drapeau(drapeau_requis):
-		Dialogue.dire("", message_bloque)
+		if dialogue_bloque_id != "":
+			await Dialogue.jouer(dialogue_bloque_id)
+		elif message_bloque != "":
+			await Dialogue.dire("", message_bloque)
 		return
 	if destination == "":
 		Dialogue.dire("", "Ce lieu reste à construire.")
@@ -41,5 +45,5 @@ func _draw() -> void:
 	var rect := Rect2(-taille / 2.0, taille)
 	draw_rect(rect, Color(0.13, 0.18, 0.46, 0.18))
 	draw_rect(rect, Color("222E76"), false, 3.0)
-	draw_string(ThemeDB.fallback_font, Vector2(-taille.x / 2.0, 8), libelle,
+	draw_string(ThemeDB.get_project_theme().default_font, Vector2(-taille.x / 2.0, 0), libelle,
 			HORIZONTAL_ALIGNMENT_CENTER, taille.x, 24, Color("222E76"))

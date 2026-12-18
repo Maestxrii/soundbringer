@@ -11,20 +11,37 @@ extends Interactif
 @export var dialogue_apres := ""
 @export var drapeau_apres := ""
 @export var couleur := Color("E4572E")
+@export var sprite_frames: SpriteFrames
+@export var sprite_animation: StringName = &"default"
+
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+
+func _ready() -> void:
+	super._ready()
+	if sprite_frames == null:
+		return
+	if not sprite_frames.has_animation(sprite_animation):
+		push_error("%s has no '%s' animation in its SpriteFrames." % [name, sprite_animation])
+		return
+
+	sprite.sprite_frames = sprite_frames
+	sprite.play(sprite_animation)
 
 
 func interagir() -> void:
 	var id := dialogue_id
+
 	if dialogue_apres != "" and GameState.a_drapeau(drapeau_apres):
 		id = dialogue_apres
+
 	if id != "":
 		await Dialogue.jouer(id)
 
-
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, 22, couleur)
-	draw_arc(Vector2.ZERO, 22, 0, TAU, 32, Color("222E76"), 3.0)
-	draw_circle(Vector2(-7, -5), 3, Color("222E76"))
-	draw_circle(Vector2(7, -5), 3, Color("222E76"))
-	_dessiner_texte(nom_affiche, Vector2(0, -34))
-	_dessiner_invite()
+	if sprite_frames == null:
+		draw_circle(Vector2.ZERO, 22, couleur)
+		draw_arc(Vector2.ZERO, 22, 0, TAU, 32, Color("222E76"), 3.0)
+		draw_circle(Vector2(-7, -5), 3, Color("222E76"))
+		draw_circle(Vector2(7, -5), 3, Color("222E76"))
+	_dessiner_texte(nom_affiche, Vector2(0, -42))

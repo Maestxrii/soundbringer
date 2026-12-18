@@ -6,16 +6,35 @@ extends CanvasLayer
 ##   await Dialogue.dire("Nom", "Une réplique")    # réplique rapide, sans fichier
 ##
 ## Les répliques se modifient dans dialogues/dialogues.json, sans toucher au code.
+## Une ligne peut être une chaîne ou un dictionnaire {"nom": "...", "texte": "..."}.
 
 signal dialogue_fini
 
 const FICHIER := "res://dialogues/dialogues.json"
+
+@export_group("Dialogue box")
+@export var background_texture: Texture2D
+@export var background_color := Color("222E76")
+@export_range(0, 48, 1) var box_corner_radius := 14
+@export_range(0, 48, 1) var box_content_margin := 18
+@export_range(0, 200, 1) var box_side_margin := 40
+@export_range(60, 400, 1) var box_height := 170
+@export_range(0, 100, 1) var box_bottom_margin := 30
+
+@export_group("Character name")
+@export_range(8, 64, 1) var name_font_size := 24
+@export var name_font_color := Color("76B729")
+
+@export_group("Dialogue text")
+@export_range(8, 64, 1) var dialogue_font_size := 26
+@export var dialogue_font_color := Color.WHITE
 
 ## Vrai pendant qu'un dialogue est affiché : le joueur ne peut pas bouger.
 var actif := false
 
 var _donnees: Dictionary = {}
 var _lignes: Array = []
+var _nom_par_defaut := ""
 var _index := 0
 var _effets: Dictionary = {}
 var _panneau: PanelContainer
@@ -48,17 +67,25 @@ func _jouer_donnees(nom: String, lignes: Array, effets: Dictionary) -> void:
 		return
 	actif = true
 	_lignes = lignes
+	_nom_par_defaut = nom
 	_effets = effets
 	_index = 0
-	_label_nom.text = nom
-	_label_nom.visible = nom != ""
 	_panneau.visible = true
 	_afficher_ligne()
 	await dialogue_fini
 
 
 func _afficher_ligne() -> void:
-	var texte := str(_lignes[_index])
+	var ligne: Variant = _lignes[_index]
+	var nom := _nom_par_defaut
+	var texte: String
+	if ligne is Dictionary:
+		nom = str(ligne.get("nom", _nom_par_defaut))
+		texte = str(ligne.get("texte", ""))
+	else:
+		texte = str(ligne)
+	_label_nom.text = nom
+	_label_nom.visible = nom != ""
 	_label_texte.text = texte
 	_label_texte.visible_ratio = 0.0
 	if _tween:
@@ -108,17 +135,25 @@ func _charger() -> void:
 
 func _construire() -> void:
 	_panneau = PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("222E76")
-	style.set_corner_radius_all(14)
-	style.set_content_margin_all(18)
+	var style: StyleBox
+	if background_texture != null:
+		var texture_style := StyleBoxTexture.new()
+		texture_style.texture = background_texture
+		texture_style.set_content_margin_all(box_content_margin)
+		style = texture_style
+	else:
+		var flat_style := StyleBoxFlat.new()
+		flat_style.bg_color = background_color
+		flat_style.set_corner_radius_all(box_corner_radius)
+		flat_style.set_content_margin_all(box_content_margin)
+		style = flat_style
 	_panneau.add_theme_stylebox_override("panel", style)
 	add_child(_panneau)
 	_panneau.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	_panneau.offset_left = 40
-	_panneau.offset_right = -40
-	_panneau.offset_top = -200
-	_panneau.offset_bottom = -30
+	_panneau.offset_left = box_side_margin
+	_panneau.offset_right = -box_side_margin
+	_panneau.offset_top = -box_height - box_bottom_margin
+	_panneau.offset_bottom = -box_bottom_margin
 	_panneau.grow_vertical = Control.GROW_DIRECTION_BEGIN
 
 	var boite := VBoxContainer.new()
@@ -126,13 +161,13 @@ func _construire() -> void:
 	_panneau.add_child(boite)
 
 	_label_nom = Label.new()
-	_label_nom.add_theme_font_size_override("font_size", 24)
-	_label_nom.add_theme_color_override("font_color", Color("76B729"))
+	_label_nom.add_theme_font_size_override("font_size", name_font_size)
+	_label_nom.add_theme_color_override("font_color", name_font_color)
 	boite.add_child(_label_nom)
 
 	_label_texte = Label.new()
-	_label_texte.add_theme_font_size_override("font_size", 26)
-	_label_texte.add_theme_color_override("font_color", Color.WHITE)
+	_label_texte.add_theme_font_size_override("font_size", dialogue_font_size)
+	_label_texte.add_theme_color_override("font_color", dialogue_font_color)
 	_label_texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label_texte.custom_minimum_size = Vector2(1100, 70)
 	boite.add_child(_label_texte)

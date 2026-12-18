@@ -19,4 +19,6 @@ func _physics_process(delta: float) -> void:
 	var saut = Input.is_action_just_pressed("ui_up") or Input.is_action_just_pressed("ui_accept")
 	if is_on_floor() and saut:
 		velocity.y = -force_saut
+	sprite.flip_h = false
+	sprite.play("walk")
 	move_and_slide()

@@ -1,68 +1,250 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://ck5vkg52jop5p"]
 
-[ext_resource type="Script" path="res://scripts/minijeux/minijeu_esquive/minijeu_esquive.gd" id="main_script"]
-[ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="player_scene"]
-[ext_resource type="Script" path="res://scripts/minijeux/minijeu_esquive/joueur_esquive.gd" id="player_script"]
-[ext_resource type="Script" path="res://scripts/minijeux/minijeu_esquive/regles.gd" id="rules_script"]
-[ext_resource type="PackedScene" path="res://scenes/minijeux/minijeu_esquive/obstacle.tscn" id="obstacle_scene"]
+[ext_resource type="Texture2D" uid="uid://c2l0pxtmvflij" path="res://images/Dark VFX 2 (48x64).png" id="7_en08w"]
+[ext_resource type="Texture2D" uid="uid://csiv4jbo5j08u" path="res://images/Mute wizard-sideLeftt.png" id="7_swcbc"]
 [ext_resource type="PackedScene" path="res://scenes/minijeux/minijeu_esquive/bonus.tscn" id="bonus_scene"]
+[ext_resource type="Script" uid="uid://dwjmktuk7bcq1" path="res://scripts/minijeux/minijeu_esquive/minijeu_esquive.gd" id="main_script"]
+[ext_resource type="PackedScene" uid="uid://bpyv80cqmvb7x" path="res://scenes/minijeux/minijeu_esquive/obstacle.tscn" id="obstacle_scene"]
+[ext_resource type="PackedScene" uid="uid://b788uxpbq4yta" path="res://scenes/joueur.tscn" id="player_scene"]
+[ext_resource type="Script" uid="uid://b2eg6mfkha60f" path="res://scripts/minijeux/minijeu_esquive/joueur_esquive.gd" id="player_script"]
+[ext_resource type="Script" uid="uid://b2rya76ggmju4" path="res://scripts/minijeux/minijeu_esquive/regles.gd" id="rules_script"]
 
-[node name="MinijeuEsquive" type="Node2D"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_x866l"]
+atlas = ExtResource("7_en08w")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptjao"]
+atlas = ExtResource("7_en08w")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_364n1"]
+atlas = ExtResource("7_en08w")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4v4m"]
+atlas = ExtResource("7_en08w")
+region = Rect2(144, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i6cnt"]
+atlas = ExtResource("7_en08w")
+region = Rect2(192, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8266"]
+atlas = ExtResource("7_en08w")
+region = Rect2(240, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ylq2t"]
+atlas = ExtResource("7_en08w")
+region = Rect2(288, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq156"]
+atlas = ExtResource("7_en08w")
+region = Rect2(336, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5tfx"]
+atlas = ExtResource("7_en08w")
+region = Rect2(384, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c54sj"]
+atlas = ExtResource("7_en08w")
+region = Rect2(432, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8kwwf"]
+atlas = ExtResource("7_en08w")
+region = Rect2(480, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jn5hm"]
+atlas = ExtResource("7_en08w")
+region = Rect2(528, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udc27"]
+atlas = ExtResource("7_en08w")
+region = Rect2(576, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hyjh2"]
+atlas = ExtResource("7_en08w")
+region = Rect2(624, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axwoe"]
+atlas = ExtResource("7_en08w")
+region = Rect2(672, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gm4qg"]
+atlas = ExtResource("7_en08w")
+region = Rect2(720, 0, 48, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5kx2j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x866l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptjao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_364n1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4v4m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i6cnt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8266")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ylq2t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq156")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x5tfx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c54sj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8kwwf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jn5hm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udc27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hyjh2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axwoe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gm4qg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_en08w"]
+atlas = ExtResource("7_swcbc")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_656gu"]
+atlas = ExtResource("7_swcbc")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvurn"]
+atlas = ExtResource("7_swcbc")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0lo0"]
+atlas = ExtResource("7_swcbc")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yuf51"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_en08w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_656gu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvurn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0lo0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="MinijeuEsquive" type="Node2D" unique_id=1574563522]
 script = ExtResource("main_script")
 nom_minijeu = "minijeu_esquive"
 
-[node name="Fond" type="ColorRect" parent="."]
+[node name="Fond" type="ColorRect" parent="." unique_id=1051805860]
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
 color = Color(0.8392157, 0.8392157, 0.8392157, 1)
 
-[node name="Camera" type="Camera2D" parent="."]
+[node name="Camera" type="Camera2D" parent="." unique_id=474287874]
 position = Vector2(640, 360)
 
-[node name="Joueur" parent="." instance=ExtResource("player_scene")]
+[node name="Joueur" parent="." unique_id=1829309153 instance=ExtResource("player_scene")]
 position = Vector2(160, 400)
 script = ExtResource("player_script")
 
-[node name="Elements" type="Node2D" parent="."]
+[node name="Elements" type="Node2D" parent="." unique_id=1235498867]
 
-[node name="Regles" type="Node" parent="."]
+[node name="Regles" type="Node" parent="." unique_id=1670751875]
 script = ExtResource("rules_script")
 obstacle = ExtResource("obstacle_scene")
 bonus = ExtResource("bonus_scene")
 
-[node name="Apparition" type="Timer" parent="Regles"]
+[node name="Apparition" type="Timer" parent="Regles" unique_id=217535854]
 
-[node name="Chrono" type="Timer" parent="."]
+[node name="Chrono" type="Timer" parent="." unique_id=871000026]
 one_shot = true
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=178317720]
 
-[node name="Score" type="Label" parent="HUD"]
+[node name="Score" type="Label" parent="HUD" unique_id=547162728]
 offset_left = 24.0
 offset_top = 16.0
 offset_right = 324.0
 offset_bottom = 66.0
-theme_override_font_sizes/font_size = 32
 theme_override_colors/font_color = Color(0.13333334, 0.18039216, 0.4627451, 1)
+theme_override_font_sizes/font_size = 32
 text = "Score : 0"
 
-[node name="Vies" type="Label" parent="HUD"]
-offset_left = 360.0
-offset_top = 16.0
-offset_right = 660.0
-offset_bottom = 66.0
-theme_override_font_sizes/font_size = 32
+[node name="Vies" type="Label" parent="HUD" unique_id=895918547]
+offset_left = 23.0
+offset_top = 60.0
+offset_right = 323.0
+offset_bottom = 110.0
 theme_override_colors/font_color = Color(0.13333334, 0.18039216, 0.4627451, 1)
+theme_override_font_sizes/font_size = 32
 text = "Vies : 3"
-horizontal_alignment = 1
 
-[node name="Temps" type="Label" parent="HUD"]
+[node name="Temps" type="Label" parent="HUD" unique_id=1742830052]
 offset_left = 1030.0
 offset_top = 16.0
 offset_right = 1256.0
 offset_bottom = 66.0
-theme_override_font_sizes/font_size = 32
 theme_override_colors/font_color = Color(0.13333334, 0.18039216, 0.4627451, 1)
+theme_override_font_sizes/font_size = 32
 text = "60"
 horizontal_alignment = 2
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1255110321]
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1462412207]
+position = Vector2(1133, 312)
+scale = Vector2(2.4414063, 2.4414063)
+sprite_frames = SubResource("SpriteFrames_5kx2j")
+autoplay = "default"
+frame_progress = 0.08239272
+speed_scale = 1.5
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=2084810731]
+position = Vector2(1199, 338)
+scale = Vector2(4.9114547, 4.9114547)
+sprite_frames = SubResource("SpriteFrames_yuf51")
+autoplay = "default"
+frame = 2
+frame_progress = 0.17187902
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=835836442]
+position = Vector2(1246.5, 407)
+scale = Vector2(1.5625, 1.5625)
+sprite_frames = SubResource("SpriteFrames_5kx2j")
+autoplay = "default"
+frame_progress = 0.16826327

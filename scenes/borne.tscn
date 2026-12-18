@@ -1,12 +1,43 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://8rfngbhd0ehp"]
 
-[ext_resource type="Script" path="res://scripts/interactif.gd" id="1"]
+[ext_resource type="Script" uid="uid://c3mygm6xtpipl" path="res://scripts/interactif.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://7yfgvt5k5bga" path="res://images/kb_dark_all.png" id="2_rjuwm"]
 
 [sub_resource type="CircleShape2D" id="1"]
 radius = 34.0
 
-[node name="Borne" type="Area2D"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_adnyd"]
+atlas = ExtResource("2_rjuwm")
+region = Rect2(16, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0f0ng"]
+atlas = ExtResource("2_rjuwm")
+region = Rect2(48, 64, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y280q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_adnyd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0f0ng")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Borne" type="Area2D" unique_id=2109137389]
 script = ExtResource("1")
 
-[node name="Forme" type="CollisionShape2D" parent="."]
+[node name="Forme" type="CollisionShape2D" parent="." unique_id=962659194]
 shape = SubResource("1")
+
+[node name="InviteAnimation" type="AnimatedSprite2D" parent="." unique_id=294657272]
+position = Vector2(1, -67)
+scale = Vector2(2.6250002, 2.6250002)
+sprite_frames = SubResource("SpriteFrames_y280q")
+autoplay = "default"
+frame_progress = 0.075071506
+speed_scale = 0.2

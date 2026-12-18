@@ -2,18 +2,19 @@
 
 [ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/joueur.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/pnj.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://b877jjndtyxap" path="res://scenes/pnj.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://8rfngbhd0ehp" path="res://scenes/borne.tscn" id="5"]
 
 [node name="LieuRiviere" type="Node2D" unique_id=2095084653]
 script = ExtResource("1")
 nom_lieu = "riviere"
 titre = "La rivière"
 couleur_fond = Color(0.839, 0.918, 0.949, 1)
-dialogue_arrivee = "riviere_arrivee"
+dialogue_arrivee = ""
 minijeu_scene = "res://scenes/minijeux/minijeu_tri.tscn"
 minijeu_nom = "tri_riviere"
+lancer_minijeu_arrivee = false
 
 [node name="Depart" type="Marker2D" parent="." unique_id=658041903]
 position = Vector2(640, 540)
@@ -27,7 +28,7 @@ taille = Vector2(260, 90)
 
 [node name="PnjSoa" parent="." unique_id=1767557754 instance=ExtResource("3")]
 position = Vector2(380, 300)
-nom_affiche = "Hush"
+nom_affiche = "Hush, Shhhibre 2"
 dialogue_id = "riviere_soa"
 dialogue_apres = "riviere_soa_apres"
 drapeau_apres = "minijeu_tri_riviere_reussi"

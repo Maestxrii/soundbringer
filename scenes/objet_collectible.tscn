@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/borne.tscn" id="1_borne"]
+[ext_resource type="Script" path="res://scripts/objet_collectible.gd" id="2_script"]
+
+[node name="ObjetCollectible" instance=ExtResource("1_borne")]
+script = ExtResource("2_script")

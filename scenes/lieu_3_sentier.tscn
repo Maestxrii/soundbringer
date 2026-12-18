@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://60f3rvkaoyl2"]
+
+[ext_resource type="Script" uid="uid://diee2iq7d7s6v" path="res://scripts/lieu.gd" id="1_lieu"]
+[ext_resource type="PackedScene" uid="uid://b788uxpbq4yta" path="res://scenes/joueur.tscn" id="2_joueur"]
+[ext_resource type="PackedScene" path="res://scenes/sortie.tscn" id="3_sortie"]
+[ext_resource type="PackedScene" path="res://scenes/objet_collectible.tscn" id="4_objet"]
+
+[node name="LieuSentierColline" type="Node2D" unique_id=406432893]
+script = ExtResource("1_lieu")
+nom_lieu = "sentier_colline"
+titre = "Le sentier de la colline"
+couleur_fond = Color(0.882, 0.922, 0.796, 1)
+
+[node name="Depart" type="Marker2D" parent="." unique_id=368034282]
+position = Vector2(640, 540)
+
+[node name="RetourCarte" parent="." unique_id=635735336 instance=ExtResource("3_sortie")]
+position = Vector2(250, 630)
+destination = "res://scenes/carte.tscn"
+point_arrivee = "DepuisColline"
+libelle = "Retour à la carte"
+drapeau_requis = "objet_eclat_sonore"
+taille = Vector2(220, 110)
+
+[node name="VersColline" parent="." unique_id=1542133393 instance=ExtResource("3_sortie")]
+position = Vector2(1030, 630)
+destination = "res://scenes/lieu_3_colline.tscn"
+libelle = "Vers la colline"
+drapeau_requis = "objet_eclat_sonore"
+message_bloque = "There's still the last artifact up ahead"
+taille = Vector2(220, 110)
+
+[node name="EclatSonore" parent="." unique_id=749686337 instance=ExtResource("4_objet")]
+position = Vector2(640, 300)
+dialogue_id = "sentier_eclat_sonore"
+nom_objet = "Éclat sonore"
+libelle = "Éclat sonore"
+
+[node name="Joueur" parent="." unique_id=983312526 instance=ExtResource("2_joueur")]
+position = Vector2(640, 540)
